@@ -1,26 +1,279 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   COLLEGE OS — "The Academic Monolith" Design System
+   ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Surface Hierarchy (Tonal Layering) */
+  --color-surface: #f9f9f9;
+  --color-surface-dim: #dadada;
+  --color-surface-bright: #f9f9f9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3f4;
+  --color-surface-container: #eeeeee;
+  --color-surface-container-high: #e8e8e8;
+  --color-surface-container-highest: #e2e2e2;
+
+  /* Primary Palette */
+  --color-primary: #000000;
+  --color-primary-container: #3b3b3b;
+  --color-primary-fixed: #5e5e5e;
+  --color-primary-fixed-dim: #474747;
+  --color-on-primary: #e2e2e2;
+  --color-on-primary-container: #ffffff;
+  --color-on-primary-fixed: #ffffff;
+  --color-on-primary-fixed-variant: #e2e2e2;
+
+  /* Secondary Palette */
+  --color-secondary: #5e5e5e;
+  --color-secondary-container: #d5d4d4;
+  --color-secondary-fixed: #c7c6c6;
+  --color-secondary-fixed-dim: #acabab;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #1b1c1c;
+  --color-on-secondary-fixed: #1b1c1c;
+  --color-on-secondary-fixed-variant: #3b3b3c;
+
+  /* Tertiary Palette */
+  --color-tertiary: #3a3c3c;
+  --color-tertiary-container: #737575;
+  --color-tertiary-fixed: #5d5f5f;
+  --color-tertiary-fixed-dim: #454747;
+  --color-on-tertiary: #e2e2e2;
+  --color-on-tertiary-container: #ffffff;
+  --color-on-tertiary-fixed: #ffffff;
+  --color-on-tertiary-fixed-variant: #e2e2e2;
+
+  /* Neutrals */
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #474747;
+  --color-outline: #777777;
+  --color-outline-variant: #c6c6c6;
+  --color-surface-variant: #e2e2e2;
+  --color-background: #f9f9f9;
+  --color-on-background: #1a1c1c;
+
+  /* Inverse */
+  --color-inverse-surface: #2f3131;
+  --color-inverse-on-surface: #f0f1f1;
+  --color-inverse-primary: #c6c6c6;
+  --color-surface-tint: #5e5e5e;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #410002;
+
+  /* Border Radius */
+  --radius-sm: 0.125rem;
+  --radius-DEFAULT: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  /* Font Families */
+  --font-headline: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+::selection {
+  background-color: var(--color-primary-container);
+  color: white;
+}
+
+/* ============================================================
+   TYPOGRAPHY — Editorial Scale
+   ============================================================ */
+
+.display-lg {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.display-md {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.headline-sm {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.body-md {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.label-sm {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   MATERIAL ICONS
+   ============================================================ */
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ============================================================
+   COMPONENT PATTERNS
+   ============================================================ */
+
+/* Glass Effect — Floating elements */
+.glass-effect {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Typewriter Input — Focus underline style */
+.typewriter-input {
+  background-color: var(--color-surface-container-low);
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.typewriter-input:focus {
+  border-bottom-color: var(--color-primary);
+  outline: none;
+  box-shadow: none;
+}
+
+/* Progress Monolith */
+.progress-monolith {
+  height: 4px;
+  background-color: var(--color-surface-container-highest);
+  overflow: hidden;
+}
+
+.progress-monolith-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width 0.6s ease;
+}
+
+/* Hide scrollbar utility */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Workflow Canvas Grid */
+.canvas-grid {
+  background-image: radial-gradient(circle, #e2e2e2 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Workflow Node Connector */
+.node-connector {
+  position: relative;
+}
+.node-connector::after {
+  content: "";
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  width: 2px;
+  height: 32px;
+  background-color: #000000;
+}
+
+/* Ghost Border — Subtle accessibility borders */
+.ghost-border {
+  border: 1px solid rgba(198, 198, 198, 0.2);
+}
+
+/* Ambient Shadow — Soft paper-like glow */
+.ambient-shadow {
+  box-shadow: 0 40px 60px rgba(26, 28, 28, 0.04);
+}
+
+/* ============================================================
+   ANIMATION UTILITIES
+   ============================================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.4s ease-out forwards;
+}
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
